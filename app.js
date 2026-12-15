@@ -593,7 +593,7 @@ function showModal(confirmFn, focusConfirm = true) {
   openDialog(d);
   (focusConfirm ? primary : cancel)?.focus({ preventScroll: true });
 }
-function results() {
+async function results() {
   if (!session) {
     go('/', true);
     return;
@@ -605,9 +605,43 @@ function results() {
   stop();
   head.textContent = '';
   document.title = 'EXAMIN — ответы';
-  const t = ticket(session.ticket),
-    n = session.ticket,
-    correct = t.solution;
+  const version = renderVersion;
+  const t = ticket(session.ticket);
+  const showResultsMessage = (message) => {
+    main.innerHTML = '<section class="workspace results"><section class="panel"><div class="inner"><h2>Ответы</h2><p class="answer">' + E(message) + '</p><div class="actions"><button id="backExam" class="secondary">К билету</button><button id="retryAnswers" class="primary">Проверить снова</button></div></div></section></section>';
+    document.getElementById('backExam').onclick = () => go('/exam');
+    document.getElementById('retryAnswers').onclick = () => results();
+  };
+  if (!session.requestId) {
+    showResultsMessage('Этот билет получен до обновления. Его код и задания сохранены. Для просмотра ответов воспользуйтесь паспортом проекта и исходным кодом либо начните новый экзамен.');
+    const retry = document.getElementById('retryAnswers');
+    retry.textContent = 'Новый экзамен';
+    retry.onclick = () => { session = null; store(); go('/'); };
+    return;
+  }
+  showResultsMessage('Загружаем ответы…');
+  document.getElementById('retryAnswers').disabled = true;
+  let answerData;
+  try {
+    const response = await fetch('/api/ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'answers', requestId: session.requestId }),
+      signal: AbortSignal.timeout(15000)
+    });
+    answerData = await response.json();
+    if (version !== renderVersion) return;
+    if (!response.ok) {
+      const left = answerData.remaining;
+      showResultsMessage(Number.isFinite(left) ? 'Ответы откроются через ' + Math.floor(left / 60) + ' мин. ' + left % 60 + ' сек.' : answerData.error || 'Не удалось получить ответы.');
+      return;
+    }
+    if (answerData.ticket !== session.ticket || !Array.isArray(answerData.answers) || typeof answerData.solution !== 'string') throw Error('Некорректные ответы');
+  } catch {
+    if (version === renderVersion) showResultsMessage('Не удалось загрузить ответы. Проверь подключение и повтори запрос.');
+    return;
+  }
+  const correct = answerData.solution;
   main.innerHTML =
     '<section class="workspace results"><div class="examhead"><div><h1>Ответы</h1><div class="student">' +
     E(session.name) +
@@ -622,7 +656,7 @@ function results() {
           '</span>' +
           questionMarkup(t, i) +
           '<p class="answer">' +
-          E(t.answers[i]) +
+          E(answerData.answers[i]) +
           '</p></div>'
       )
       .join('') +
@@ -681,7 +715,7 @@ function home() {
       const requestId = requestFor(n);
       const version = renderVersion;
       button.disabled = true;
-      button.textContent = 'Получаем билет…';
+      button.innerHTML = '<span class="loading-ring" aria-hidden="true"></span>Получаем билет…';
       button.setAttribute('aria-busy', 'true');
       try {
         const t = await nextTicket(requestId);
@@ -690,6 +724,7 @@ function home() {
         session = {
           name: n,
           ticket: t,
+          requestId,
           startedAt,
           deadline: startedAt + DURATION,
           code: starter,
@@ -867,11 +902,11 @@ function exam() {
     running = true;
     run.disabled = true;
     retry.hidden = true;
-    run.textContent = 'Выполняется…';
+    run.innerHTML = '<span class="loading-ring" aria-hidden="true"></span>Выполняется…';
     out.classList.remove('error');
     out.textContent = 'Выполняется…';
     const controller = new AbortController(),
-      timeout = setTimeout(() => controller.abort(), 10000);
+      timeout = setTimeout(() => controller.abort(), 18000);
     try {
       const r = await fetch('/api/compile', {
         method: 'POST',
@@ -879,8 +914,10 @@ function exam() {
         body: JSON.stringify({ code: code.value, input: stdin.value }),
         signal: controller.signal
       });
-      if (r.status === 408 || r.status === 504)
+      if (r.status === 408 || r.status === 504) {
+        retry.hidden = false;
         throw Error('Время ожидания истекло. Попробуй ещё раз.');
+      }
       let j;
       try {
         j = await r.json();
@@ -902,12 +939,12 @@ function exam() {
         const timedOut = controller.signal.aborted || e.name === 'AbortError';
         const network = !timedOut && e instanceof TypeError;
         out.textContent = timedOut
-          ? 'Время ожидания истекло (10 секунд). Попробуй ещё раз.'
+          ? 'Время ожидания истекло (18 секунд). Попробуй ещё раз.'
           : network
             ? 'Ошибка сети. Проверь подключение к интернету.'
             : e.message;
         out.classList.add('error');
-        retry.hidden = !(network || timedOut);
+        retry.hidden = !(network || timedOut || e.message.includes('Время ожидания'));
       }
     } finally {
       clearTimeout(timeout);
