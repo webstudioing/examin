@@ -3,6 +3,24 @@ import { createHash } from 'node:crypto';
 import { execute } from '../lib/compiler.js';
 const checkCode =
   '#include <iostream>\nint main(){ int a,b; std::cin >> a >> b; std::cout << a+b << "\\n"; }\n';
+let sql;
+const cache = new Map();
+const inFlight = new Map();
+async function cachedExecute(code, input) {
+  const key = createHash('sha256').update(JSON.stringify([code,input])).digest('hex');
+  const saved = cache.get(key);
+  if (saved && Date.now() - saved.at < 60000) return saved.result;
+  if (inFlight.has(key)) return inFlight.get(key);
+  const job = execute(code,input).then(result => {
+    if (result.ok) {
+      if (cache.size >= 32) cache.delete(cache.keys().next().value);
+      cache.set(key, { result, at: Date.now() });
+    }
+    return result;
+  }).finally(() => inFlight.delete(key));
+  inFlight.set(key,job);
+  return job;
+}
 async function limit(req, max = 30) {
   const ip = String(
     req.headers['x-vercel-forwarded-for'] ||
@@ -15,7 +33,7 @@ async function limit(req, max = 30) {
   const key = createHash('sha256')
     .update('examin-demo-compile|' + ip)
     .digest('hex');
-  const sql = neon(process.env.DATABASE_URL);
+  sql ??= neon(process.env.DATABASE_URL);
   const rows = await sql.query(
     "INSERT INTO ex5_limits(key,count,until_at) VALUES($1,1,now()+interval '1 minute') ON CONFLICT(key) DO UPDATE SET count=CASE WHEN ex5_limits.until_at<=now() THEN 1 ELSE ex5_limits.count+1 END,until_at=CASE WHEN ex5_limits.until_at<=now() THEN now()+interval '1 minute' ELSE ex5_limits.until_at END RETURNING count",
     [key]
@@ -60,9 +78,10 @@ export default async function handler(req, res) {
       return send(400, { error: 'Проверьте код и входные данные' });
     if (!(await limit(req)))
       return send(429, { error: 'Слишком много запусков. Повторите через минуту.' });
-    const x = await execute(b.code, b.input);
+    const x = await cachedExecute(b.code, b.input);
     return send(200, x);
   } catch (e) {
+    if (e.name === 'TimeoutError' || e.name === 'AbortError') return send(504, { error: 'Время ожидания компилятора истекло. Повторите запуск.' });
     console.error('examin demo compiler', e.message);
     return send(503, { error: 'Компилятор временно недоступен. Повторите запуск.' });
   }
