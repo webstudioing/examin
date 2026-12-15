@@ -1,0 +1,42 @@
+{
+  "functions": {
+    "api/compile.js": { "maxDuration": 30 },
+    "api/ticket.js": { "maxDuration": 30 }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/exam", "destination": "/index.html" },
+    { "source": "/answers", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/setup", "destination": "/", "permanent": false },
+    { "source": "/login", "destination": "/", "permanent": false },
+    { "source": "/register", "destination": "/", "permanent": false },
+    { "source": "/reset", "destination": "/", "permanent": false },
+    { "source": "/admin", "destination": "/", "permanent": false },
+    { "source": "/student", "destination": "/", "permanent": false },
+    { "source": "/teacher/login", "destination": "/", "permanent": false },
+    { "source": "/teacher/register", "destination": "/", "permanent": false },
+    { "source": "/teacher/groups", "destination": "/", "permanent": false },
+    { "source": "/result", "destination": "/", "permanent": false },
+    { "source": "/profile", "destination": "/", "permanent": false },
+    { "source": "/teacher/:path*", "destination": "/", "permanent": false },
+    { "source": "/admin/:path*", "destination": "/", "permanent": false },
+    { "source": "/student/:path*", "destination": "/", "permanent": false }
+  ],
+  "name": "examin"
+}
