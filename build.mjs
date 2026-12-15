@@ -47,8 +47,12 @@ const test = spawnSync('/tmp/examin-bank-test', [], { encoding: 'utf8', timeout:
 if (test.status !== 0) throw Error(test.stderr || 'Sample test failed');
 console.log('EXAMIN: all 512 C++ reference solutions compiled and sample outputs matched.');
 mkdirSync('public', { recursive: true });
-for (const f of ['index.html', 'style.css', 'app.js', 'tickets.js'])
+for (const f of ['index.html', 'style.css', 'app.js'])
   copyFileSync(f, 'public/' + f);
+const publicTickets = tickets.map(({ number, questions, task }) => ({ number, questions, task }));
+if (publicTickets.some(t => 'answers' in t || 'solution' in t)) throw Error('Private answers exposed');
+writeFileSync('public/tickets.js', 'export const tickets = ' + JSON.stringify(publicTickets) + ';\n');
+console.log('EXAMIN: browser ticket bank contains questions and samples only.');
 await build({
   entryPoints: ['editor-entry.js'],
   outfile: 'public/editor.js',
