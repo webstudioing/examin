@@ -6,8 +6,9 @@ const checkCode =
 let sql;
 const cache = new Map();
 const inFlight = new Map();
-async function cachedExecute(code, input) {
-  const key = createHash('sha256').update(JSON.stringify([code,input])).digest('hex');
+async function cachedExecute(code, input, requestId) {
+  if (typeof requestId !== 'string' || !/^[a-f0-9-]{36}$/i.test(requestId)) return execute(code,input);
+  const key = createHash('sha256').update(JSON.stringify([requestId,code,input])).digest('hex');
   const saved = cache.get(key);
   if (saved && Date.now() - saved.at < 60000) return saved.result;
   if (inFlight.has(key)) return inFlight.get(key);
@@ -78,7 +79,7 @@ export default async function handler(req, res) {
       return send(400, { error: 'Проверьте код и входные данные' });
     if (!(await limit(req)))
       return send(429, { error: 'Слишком много запусков. Повторите через минуту.' });
-    const x = await cachedExecute(b.code, b.input);
+    const x = await cachedExecute(b.code, b.input, b.requestId);
     return send(200, x);
   } catch (e) {
     if (e.name === 'TimeoutError' || e.name === 'AbortError') return send(504, { error: 'Время ожидания компилятора истекло. Повторите запуск.' });
