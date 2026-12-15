@@ -1,5 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 import { createHash } from 'node:crypto';
+import { tickets } from '../tickets.js';
 
 let sql, initialized;
 const allocation = `WITH existing AS MATERIALIZED (
@@ -69,6 +70,17 @@ export default async function handler(req, res) {
     if (typeof b.requestId !== 'string' || !/^[a-f0-9-]{36}$/i.test(b.requestId))
       return send(400, { error: 'Некорректный запрос' });
     const id = createHash('sha256').update(b.requestId).digest('hex');
+    if (b.action === 'answers') {
+      const [row] = await query(
+        "SELECT ticket_no, GREATEST(0,ceil(extract(epoch from issued_at+interval '10 minutes'-now())))::int AS remaining FROM examin_bank512_issued WHERE request_id=$1",
+        [id]
+      );
+      if (!row) return send(404, { error: 'Билет не найден' });
+      if (row.remaining > 0) return send(403, { error: 'Ответы откроются после окончания 10 минут.', remaining: row.remaining });
+      const ticket = tickets[row.ticket_no];
+      return send(200, { ticket: row.ticket_no, answers: ticket.answers, solution: ticket.solution });
+    }
+    if (b.action && b.action !== 'issue') return send(400, { error: 'Некорректное действие' });
     const ip = String(req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0];
     const key = createHash('sha256').update('examin-bank512|' + ip).digest('hex');
     for (let i = 0; i < 16; i++) {
