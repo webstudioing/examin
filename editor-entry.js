@@ -19,6 +19,15 @@ export function mount(textarea, changed) {
         basicSetup,
         cpp(),
         oneDark,
+        EditorView.theme({
+          '&': { backgroundColor: '#111827', color: '#e5edf9' },
+          '.cm-gutters': { backgroundColor: '#111827', color: '#899bb5', border: 'none' },
+          '.cm-activeLine': { backgroundColor: '#1e2b40' },
+          '.cm-activeLineGutter': { backgroundColor: '#1e2b40', color: '#c4d2ec' },
+          '.cm-matchingBracket': { backgroundColor: '#40567a', outline: '1px solid #8ca3ff' },
+          '.cm-selectionBackground': { backgroundColor: '#34466d !important' },
+          '.cm-cursor': { borderLeftColor: '#c4d5ff' }
+        }, { dark: true }),
         keymap.of([indentWithTab]),
         EditorState.tabSize.of(4),
         mode.of(readOnly(textarea.readOnly)),
