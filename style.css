@@ -1627,3 +1627,50 @@ dialog {
     color: var(--blue);
   }
 }
+
+.start input:-webkit-autofill,
+.start input:-webkit-autofill:hover,
+.start input:-webkit-autofill:focus,
+.start input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #101929 inset !important;
+  -webkit-text-fill-color: #f1f5fc !important;
+  caret-color: #f1f5fc;
+  color-scheme: dark;
+}
+.start input:autofill {
+  box-shadow: 0 0 0 1000px #101929 inset;
+  color: #f1f5fc;
+}
+.primary[aria-busy="true"],
+.primary:disabled:has(.loading-ring) {
+  opacity: 1;
+  background: #2941ad;
+  color: #fff;
+  cursor: progress;
+}
+.loading-ring {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 2px solid #ffffff50;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: loading-spin .8s linear infinite;
+}
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@keyframes enter-view {
+  from { opacity: .7; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.home .start, .workspace {
+  animation: enter-view .16s ease-out;
+}
+.editorwrap, .editor {
+  background: #111827;
+}
+.editorwrap .cm-editor .cm-content {
+  caret-color: #e3eaff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-ring, .home .start, .workspace { animation: none; }
+}
