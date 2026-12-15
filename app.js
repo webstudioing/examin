@@ -40,12 +40,45 @@ function store() {
     else localStorage.removeItem(KEY);
   } catch {}
 }
+let warmedAt = 0, warming = null;
+const PENDING = KEY + '-pending';
+function warmTicket() {
+  if (warming || Date.now() - warmedAt < 45000) return;
+  warmedAt = Date.now();
+  warming = fetch('/api/ticket', { cache: 'no-store', signal: AbortSignal.timeout(12000) })
+    .then(r => { if (!r.ok) warmedAt = 0; })
+    .catch(() => { warmedAt = 0; })
+    .finally(() => { warming = null; });
+}
+let pending = null;
+function requestFor(name) {
+  try {
+    pending ??= JSON.parse(sessionStorage.getItem(PENDING) || 'null');
+  } catch {}
+  if (!pending || pending.name !== name || typeof pending.id !== 'string') {
+    pending = { name, id: crypto.randomUUID() };
+    try { sessionStorage.setItem(PENDING, JSON.stringify(pending)); } catch {}
+  }
+  return pending.id;
+}
+function clearPending() {
+  pending = null;
+  try { sessionStorage.removeItem(PENDING); } catch {}
+}
 async function nextTicket(requestId) {
-  const r = await fetch('/api/ticket', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ requestId })
-  });
+  let r;
+  try {
+    r = await fetch('/api/ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestId }),
+      signal: AbortSignal.timeout(15000)
+    });
+  } catch (e) {
+    throw Error(e.name === 'TimeoutError' || e.name === 'AbortError'
+      ? 'Сервер отвечает слишком долго. Нажми ещё раз — билет не потеряется.'
+      : 'Проверь подключение к интернету и попробуй ещё раз.');
+  }
   const j = await r.json();
   if (!r.ok) throw Error(j.error || 'Не удалось получить билет');
   if (!Number.isInteger(j.ticket) || j.ticket < 0 || j.ticket >= 512)
@@ -639,13 +672,20 @@ function home() {
       toast('Укажи ФИО');
       return;
     }
-    const requestId = crypto.randomUUID();
+    warmTicket();
+    import('/editor.js').catch(() => {});
     showModal(async () => {
       unlockAudio();
       const button = document.querySelector('#start button');
+      if (!button || button.disabled) return;
+      const requestId = requestFor(n);
+      const version = renderVersion;
       button.disabled = true;
+      button.textContent = 'Получаем билет…';
+      button.setAttribute('aria-busy', 'true');
       try {
         const t = await nextTicket(requestId);
+        if (version !== renderVersion) return;
         const startedAt = Date.now();
         session = {
           name: n,
@@ -658,14 +698,19 @@ function home() {
           lastOutput: ''
         };
         store();
+        clearPending();
         go('/exam');
       } catch (e) {
-        toast(e.message);
+        if (version === renderVersion) toast(e.message);
       } finally {
         button.disabled = false;
+        button.textContent = 'Получить билет';
+        button.removeAttribute('aria-busy');
       }
     });
   };
+  warmTicket();
+  document.getElementById('fullname').addEventListener('focus', warmTicket);
 }
 function exam() {
   if (!session) {
