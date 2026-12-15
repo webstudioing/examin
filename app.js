@@ -613,7 +613,7 @@ async function results() {
     document.getElementById('retryAnswers').onclick = () => results();
   };
   if (!session.requestId) {
-    showResultsMessage('Этот билет получен до обновления. Его код и задания сохранены. Для просмотра ответов воспользуйтесь паспортом проекта и исходным кодом либо начните новый экзамен.');
+    showResultsMessage('Этот билет получен до обновления. Его код и задания сохранены. Для просмотра ответов воспользуйтесь исходным кодом проекта либо начните новый экзамен.');
     const retry = document.getElementById('retryAnswers');
     retry.textContent = 'Новый экзамен';
     retry.onclick = () => { session = null; store(); go('/'); };
@@ -892,6 +892,7 @@ function exam() {
     unlockAudio();
     tab('code');
   };
+  let compileAttempt = null, retryRun = false;
   run.onclick = async () => {
     if (running) return;
     unlockAudio();
@@ -899,6 +900,9 @@ function exam() {
       toast('Введи программу');
       return;
     }
+    const reuse = retryRun && compileAttempt?.code === code.value && compileAttempt?.input === stdin.value;
+    retryRun = false;
+    if (!reuse) compileAttempt = { code: code.value, input: stdin.value, requestId: crypto.randomUUID() };
     running = true;
     run.disabled = true;
     retry.hidden = true;
@@ -911,7 +915,7 @@ function exam() {
       const r = await fetch('/api/compile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: code.value, input: stdin.value }),
+        body: JSON.stringify(compileAttempt),
         signal: controller.signal
       });
       if (r.status === 408 || r.status === 504) {
@@ -955,7 +959,7 @@ function exam() {
       }
     }
   };
-  retry.onclick = () => run.click();
+  retry.onclick = () => { retryRun = true; run.click(); };
   document.getElementById('finish').onclick = () => {
     document.getElementById('finishRemaining').textContent =
       'Осталось ' + document.getElementById('timer').textContent;
