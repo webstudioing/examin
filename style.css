@@ -1,10 +1,10 @@
 :root {
-  --blue: #2543ff;
-  --ink: #191a20;
-  --muted: #626672;
-  --line: #e4e6ed;
-  --paper: #fff;
-  --bg: #f6f7fa;
+  --blue: #8ca3ff;
+  --ink: #f1f5fc;
+  --muted: #a8b6cc;
+  --line: #2b3950;
+  --paper: #151e30;
+  --bg: #0b1120;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 * {
@@ -30,7 +30,7 @@ body {
 }
 header {
   height: 64px;
-  background: #fff;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -66,7 +66,7 @@ button {
   font-size: 14px;
   font-weight: 650;
   color: var(--ink);
-  background: #eceef3;
+  background: #243249;
   transition:
     background 0.15s,
     transform 0.15s;
@@ -98,8 +98,8 @@ textarea:focus-visible {
   min-height: 44px;
 }
 .secondary {
-  background: #fff;
-  border: 1px solid #dfe1e8;
+  background: var(--paper);
+  border: 1px solid #3a4b64;
   color: var(--ink);
 }
 .plain {
@@ -114,10 +114,10 @@ textarea:focus-visible {
 }
 .start {
   width: min(100%, 460px);
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 12px 42px #19214809;
+  box-shadow: 0 12px 42px #00000022;
   padding: 40px;
 }
 h1 {
@@ -134,20 +134,20 @@ h1 {
 .start label {
   font-size: 13px;
   font-weight: 650;
-  color: #464955;
+  color: #c3cfe0;
 }
 .start input {
   width: 100%;
   padding: 14px 15px;
   min-height: 52px;
-  border: 1px solid #dfe1e8;
+  border: 1px solid #3a4b64;
   border-radius: 9px;
   font-size: 16px;
-  background: #fafbfc;
+  background: #101929;
   color: var(--ink);
 }
 .start input::placeholder {
-  color: #626672;
+  color: #a8b6cc;
   opacity: 1;
 }
 .start .primary {
@@ -160,11 +160,11 @@ h1 {
   justify-content: space-between;
   gap: 10px;
   padding: 12px 14px;
-  background: #f1f3ff;
+  background: #202e4c;
   border-radius: 9px;
   margin: 0 0 22px;
   font-size: 13px;
-  color: #434964;
+  color: #c2d0eb;
 }
 .resume button {
   font-size: 12px;
@@ -193,7 +193,7 @@ h1 {
 }
 .timerbox {
   min-width: 145px;
-  background: #fff;
+  background: var(--paper);
   padding: 11px 16px 13px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -211,11 +211,11 @@ h1 {
   margin-top: 3px;
 }
 .timer.danger {
-  color: #c62828;
+  color: #ff9598;
 }
 .progress {
   height: 3px;
-  background: #e6e9f4;
+  background: #2c3c55;
   margin-top: 7px;
   border-radius: 2px;
   overflow: hidden;
@@ -228,7 +228,7 @@ h1 {
   transition: width 0.25s linear;
 }
 .timerbox .progress.danger span {
-  background: #bf3434;
+  background: #ff7b82;
 }
 .columns {
   display: grid;
@@ -237,12 +237,12 @@ h1 {
   align-items: stretch;
 }
 .panel {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   min-width: 0;
-  box-shadow: 0 3px 12px #171d3005;
+  box-shadow: 0 3px 12px #00000000;
 }
 .panelhead {
   height: 52px;
@@ -272,7 +272,7 @@ h1 {
   width: 25px;
   height: 25px;
   border-radius: 7px;
-  background: #edf0ff;
+  background: #223252;
   color: var(--blue);
   font-size: 13px;
   font-weight: 750;
@@ -298,7 +298,7 @@ h1 {
   font-size: 14px;
   line-height: 1.65;
   margin: 10px 0 16px;
-  color: #505460;
+  color: #bac7da;
 }
 .examples {
   display: grid;
@@ -308,7 +308,7 @@ h1 {
 .examples pre {
   margin: 7px 0 0;
   padding: 11px;
-  background: #f4f5f8;
+  background: #101929;
   border-radius: 7px;
   font: 13px var(--mono);
   white-space: pre-wrap;
@@ -331,7 +331,7 @@ h1 {
 }
 .gutter {
   font: 14px/1.55 var(--mono);
-  color: #888d9c;
+  color: #a0abc1;
   padding: 14px 8px;
   min-width: 35px;
   text-align: right;
@@ -418,14 +418,14 @@ h1 {
 }
 .io textarea {
   resize: vertical;
-  background: #fafbfc;
+  background: #101929;
   font-size: 16px;
 }
 .output {
-  background: #f4f5f8;
+  background: #101929;
 }
 .output.error {
-  color: #a12727;
+  color: #ff969b;
 }
 .actions {
   display: flex;
@@ -446,17 +446,17 @@ h1 {
   margin-top: 16px;
 }
 .expired {
-  background: #fff1f0;
-  border: 1px solid #f1d2cd;
+  background: #3a202e;
+  border: 1px solid #744052;
   padding: 13px 17px;
   margin-bottom: 15px;
   border-radius: 9px;
   font-size: 14px;
-  color: #8f2f28;
+  color: #ffb3b6;
 }
 dialog {
   border: 1px solid var(--line);
-  box-shadow: 0 24px 100px #11182a35;
+  box-shadow: 0 24px 100px #00000055;
   border-radius: 18px;
   padding: 0;
   width: min(calc(100% - 34px), 480px);
@@ -465,7 +465,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #181b2b70;
+  background: #02050dc0;
   backdrop-filter: blur(4px);
 }
 .modalbody {
@@ -490,7 +490,7 @@ dialog p {
   margin: 16px 0;
 }
 .rules > div {
-  background: #f4f5f9;
+  background: #101929;
   border-radius: 10px;
   padding: 12px 9px;
   display: grid;
@@ -504,7 +504,7 @@ dialog p {
 }
 .rules span {
   font-size: 11px;
-  color: #626674;
+  color: #a8b6cc;
   line-height: 1.35;
 }
 .modalactions {
@@ -523,7 +523,7 @@ dialog p {
   height: 43px;
   width: 43px;
   border-radius: 12px;
-  background: #edf0ff;
+  background: #223252;
   color: var(--blue);
   font-size: 24px;
   display: grid;
@@ -534,18 +534,18 @@ dialog p {
   display: flex;
   align-items: center;
   gap: 7px;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;
-  color: #555a66;
+  color: #b9c5d8;
 }
 .completeDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #32a06a;
+  background: #58ca93;
 }
 .compare {
   padding: 20px;
@@ -555,7 +555,7 @@ dialog p {
 .codecaption {
   font-size: 13px;
   font-weight: 650;
-  color: #545967;
+  color: #b9c5d8;
 }
 .codeview {
   background: #252830;
@@ -583,7 +583,7 @@ dialog p {
   max-width: min(90vw, 420px);
   z-index: 5;
   padding: 12px 16px;
-  background: #191a20;
+  background: #202e46;
   color: #fff;
   border-radius: 9px;
   font-size: 14px;
@@ -682,7 +682,7 @@ dialog p {
     display: flex;
     gap: 6px;
     margin: 0 0 12px;
-    background: #e9ebf1;
+    background: #1c293e;
     border-radius: 10px;
     padding: 4px;
   }
@@ -693,9 +693,9 @@ dialog p {
     background: transparent;
   }
   .mobiletabs button.active {
-    background: #fff;
+    background: var(--paper);
     color: var(--blue);
-    box-shadow: 0 1px 5px #0000000c;
+    box-shadow: 0 1px 5px #00000024;
   }
   .columns[data-tab='ticket'] .editorpanel,
   .columns[data-tab='code'] .ticketpanel {
@@ -746,9 +746,9 @@ dialog p {
   }
 }
 :root {
-  --blue: #303cff;
-  --bg: #f7f8fa;
-  --line: #e6e8ed;
+  --blue: #8ca3ff;
+  --bg: #0b1120;
+  --line: #2b3950;
 }
 .questionprompt {
   font-size: 16px !important;
@@ -765,13 +765,13 @@ dialog p {
 .snippet {
   margin: 12px 0 0;
   padding: 13px 14px;
-  background: #f1f3f9;
+  background: #101929;
   border-radius: 8px;
   font: 13px/1.65 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   tab-size: 4;
-  color: #26355d;
+  color: #d4dfff;
 }
 .tasktitle {
   font-size: 21px !important;
@@ -784,7 +784,7 @@ dialog p {
 .taskdetails p {
   font-size: 14px !important;
   line-height: 1.6 !important;
-  color: #343944 !important;
+  color: #dbe4f3 !important;
   margin: 0 !important;
   overflow-wrap: break-word;
 }
@@ -795,7 +795,7 @@ dialog p {
 }
 .taskdetails h3 {
   font-size: 12px;
-  color: #555d70;
+  color: #a8b6cc;
   font-weight: 700;
   margin: 0 0 4px;
   line-height: 1.4;
@@ -890,7 +890,7 @@ dialog p {
     box-shadow: 0 0 0 5px var(--bg);
     margin: 0 0 12px;
     border-radius: 9px;
-    background: #e9ebf1;
+    background: #1c293e;
   }
   .mobiletabs button {
     min-height: 40px;
@@ -949,7 +949,7 @@ dialog p {
     display: block;
     border-bottom: 1px solid var(--line);
     font-size: 13px;
-    background: #fafbff;
+    background: #151e30;
   }
   .taskref summary {
     padding: 12px 14px;
@@ -1077,7 +1077,7 @@ dialog p {
   font-size: 14px;
 }
 .start input {
-  background: #fff;
+  background: var(--paper);
 }
 .start .primary {
   margin-top: 8px;
@@ -1120,11 +1120,11 @@ dialog p {
   border-radius: 12px;
 }
 .ticketpanel {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
 }
 .snippet {
-  background: #f4f5f8;
+  background: #101929;
   color: var(--ink);
 }
 .complete {
@@ -1133,7 +1133,7 @@ dialog p {
   padding: 0;
 }
 dialog {
-  box-shadow: 0 12px 40px #11182a1a;
+  box-shadow: 0 12px 40px #00000055;
   border-radius: 16px;
   overscroll-behavior: contain;
   max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -1141,7 +1141,7 @@ dialog {
 dialog::backdrop {
   position: fixed;
   inset: 0;
-  background: #181b2b80;
+  background: #02050dc0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -1163,7 +1163,7 @@ body.dialog-open {
   color: var(--ink);
   margin: 18px 0 12px;
   padding: 12px 14px;
-  background: #f4f5f8;
+  background: #101929;
   border-radius: 8px;
 }
 .rules {
@@ -1205,7 +1205,7 @@ body.dialog-open {
   }
   .mobiletabs {
     border: 1px solid var(--line);
-    background: #fff;
+    background: var(--paper);
     border-radius: 9px;
     padding: 3px;
     box-shadow: none;
@@ -1218,7 +1218,7 @@ body.dialog-open {
     color: var(--muted);
   }
   .mobiletabs button.active {
-    background: #eef0ff;
+    background: #24365b;
     color: var(--blue);
     box-shadow: none;
   }
@@ -1241,7 +1241,7 @@ body.dialog-open {
     font-size: 20px !important;
   }
   .taskref {
-    background: #fff;
+    background: var(--paper);
   }
   .taskref summary {
     color: var(--ink);
@@ -1520,24 +1520,24 @@ body.dialog-open {
 }
 
 :root {
-  --bg: #f1f4f9;
+  --bg: #0b1120;
   --cpp-logo: url("data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20id%3D%22Layer_1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20x%3D%220px%22%20y%3D%220px%22%0A%09%20width%3D%22306px%22%20height%3D%22344.35px%22%20viewBox%3D%220%200%20306%20344.35%22%20enable-background%3D%22new%200%200%20306%20344.35%22%20xml%3Aspace%3D%22preserve%22%3E%0A%3Cpath%20fill%3D%22%2300599C%22%20d%3D%22M302.107%2C258.262c2.401-4.159%2C3.893-8.845%2C3.893-13.053V99.14c0-4.208-1.49-8.893-3.892-13.052L153%2C172.175%0A%09L302.107%2C258.262z%22%2F%3E%0A%3Cpath%20fill%3D%22%23004482%22%20d%3D%22M166.25%2C341.193l126.5-73.034c3.644-2.104%2C6.956-5.737%2C9.357-9.897L153%2C172.175L3.893%2C258.263%0A%09c2.401%2C4.159%2C5.714%2C7.793%2C9.357%2C9.896l126.5%2C73.034C147.037%2C345.401%2C158.963%2C345.401%2C166.25%2C341.193z%22%2F%3E%0A%3Cpath%20fill%3D%22%23659AD2%22%20d%3D%22M302.108%2C86.087c-2.402-4.16-5.715-7.793-9.358-9.897L166.25%2C3.156c-7.287-4.208-19.213-4.208-26.5%2C0%0A%09L13.25%2C76.19C5.962%2C80.397%2C0%2C90.725%2C0%2C99.14v146.069c0%2C4.208%2C1.491%2C8.894%2C3.893%2C13.053L153%2C172.175L302.108%2C86.087z%22%2F%3E%0A%3Cg%3E%0A%09%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M153%2C274.175c-56.243%2C0-102-45.757-102-102s45.757-102%2C102-102c36.292%2C0%2C70.139%2C19.53%2C88.331%2C50.968%0A%09%09l-44.143%2C25.544c-9.105-15.736-26.038-25.512-44.188-25.512c-28.122%2C0-51%2C22.878-51%2C51c0%2C28.121%2C22.878%2C51%2C51%2C51%0A%09%09c18.152%2C0%2C35.085-9.776%2C44.191-25.515l44.143%2C25.543C223.142%2C254.644%2C189.294%2C274.175%2C153%2C274.175z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%09%3Cpolygon%20fill%3D%22%23FFFFFF%22%20points%3D%22255%2C166.508%20243.666%2C166.508%20243.666%2C155.175%20232.334%2C155.175%20232.334%2C166.508%20221%2C166.508%20%0A%09%09221%2C177.841%20232.334%2C177.841%20232.334%2C189.175%20243.666%2C189.175%20243.666%2C177.841%20255%2C177.841%20%09%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%3E%0A%09%3Cpolygon%20fill%3D%22%23FFFFFF%22%20points%3D%22297.5%2C166.508%20286.166%2C166.508%20286.166%2C155.175%20274.834%2C155.175%20274.834%2C166.508%20263.5%2C166.508%20%0A%09%09263.5%2C177.841%20274.834%2C177.841%20274.834%2C189.175%20286.166%2C189.175%20286.166%2C177.841%20297.5%2C177.841%20%09%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E");
 }
 html {
   background-color: var(--bg);
-  background-image: linear-gradient(#8093b20c 1px, transparent 1px), linear-gradient(90deg, #8093b20c 1px, transparent 1px);
+  background-image: linear-gradient(#91a6d10a 1px, transparent 1px), linear-gradient(90deg, #91a6d10a 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .home {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221040%22%20height%3D%22700%22%20viewBox%3D%220%200%201040%20700%22%3E%3Cg%20fill%3D%22%23315184%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20opacity%3D%22.17%22%3E%3Ctext%20x%3D%2254%22%20y%3D%22106%22%3E%23include%20%26lt%3Biostream%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22135%22%3Eusing%20namespace%20std%3B%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22193%22%3Eint%20main()%20%7B%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%22220%22%3Eint%20n%3B%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%22247%22%3Ecin%20%26gt%3B%26gt%3B%20n%3B%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%22274%22%3Ereturn%200%3B%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22301%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%22778%22%20y%3D%22390%22%3Efor%20(int%20i%20%3D%200%3B%3C%2Ftext%3E%3Ctext%20x%3D%22802%22%20y%3D%22417%22%3Ei%20%26lt%3B%20n%3B%20%2B%2Bi)%20%7B%3C%2Ftext%3E%3Ctext%20x%3D%22802%22%20y%3D%22444%22%3Ecout%20%26lt%3B%26lt%3B%20i%3B%3C%2Ftext%3E%3Ctext%20x%3D%22778%22%20y%3D%22471%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%22778%22%20y%3D%22541%22%3Estd%3A%3Avector%26lt%3Bint%26gt%3B%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22%232543ff%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20opacity%3D%22.09%22%3E%3Ctext%20x%3D%22780%22%20y%3D%22155%22%20font-size%3D%2268%22%3E%7B%20%7D%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22580%22%20font-size%3D%2262%22%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%2264%22%20font-size%3D%2224%22%3E%2B%2B%3C%2Ftext%3E%3Ctext%20x%3D%22495%22%20y%3D%22655%22%20font-size%3D%2224%22%3E%3A%3A%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%237186ad%22%20stroke-width%3D%221%22%20opacity%3D%22.19%22%3E%3Cpath%20d%3D%22M37%2068h16M37%2068v16M37%20335v-16M37%20335h16M252%2068h-16M252%2068v16M252%20335v-16M252%20335h-16M760%20351h16M760%20351v16M760%20568v-16M760%20568h16M1001%20351h-16M1001%20351v16M1001%20568v-16M1001%20568h-16%22%2F%3E%3Cpath%20stroke-dasharray%3D%223%207%22%20d%3D%22M52%20380h192M790%20207h190%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221040%22%20height%3D%22700%22%20viewBox%3D%220%200%201040%20700%22%3E%3Cg%20fill%3D%22%238da5da%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20opacity%3D%22.17%22%3E%3Ctext%20x%3D%2254%22%20y%3D%22106%22%3E%23include%20%26lt%3Biostream%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22135%22%3Eusing%20namespace%20std%3B%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22193%22%3Eint%20main()%20%7B%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%22220%22%3Eint%20n%3B%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%22247%22%3Ecin%20%26gt%3B%26gt%3B%20n%3B%3C%2Ftext%3E%3Ctext%20x%3D%2278%22%20y%3D%22274%22%3Ereturn%200%3B%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22301%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%22778%22%20y%3D%22390%22%3Efor%20(int%20i%20%3D%200%3B%3C%2Ftext%3E%3Ctext%20x%3D%22802%22%20y%3D%22417%22%3Ei%20%26lt%3B%20n%3B%20%2B%2Bi)%20%7B%3C%2Ftext%3E%3Ctext%20x%3D%22802%22%20y%3D%22444%22%3Ecout%20%26lt%3B%26lt%3B%20i%3B%3C%2Ftext%3E%3Ctext%20x%3D%22778%22%20y%3D%22471%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%22778%22%20y%3D%22541%22%3Estd%3A%3Avector%26lt%3Bint%26gt%3B%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22%237996ff%22%20font-family%3D%22monospace%22%20font-weight%3D%22bold%22%20opacity%3D%22.09%22%3E%3Ctext%20x%3D%22780%22%20y%3D%22155%22%20font-size%3D%2268%22%3E%7B%20%7D%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22580%22%20font-size%3D%2262%22%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%2264%22%20font-size%3D%2224%22%3E%2B%2B%3C%2Ftext%3E%3Ctext%20x%3D%22495%22%20y%3D%22655%22%20font-size%3D%2224%22%3E%3A%3A%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238299c8%22%20stroke-width%3D%221%22%20opacity%3D%22.19%22%3E%3Cpath%20d%3D%22M37%2068h16M37%2068v16M37%20335v-16M37%20335h16M252%2068h-16M252%2068v16M252%20335v-16M252%20335h-16M760%20351h16M760%20351v16M760%20568v-16M760%20568h16M1001%20351h-16M1001%20351v16M1001%20568v-16M1001%20568h-16%22%2F%3E%3Cpath%20stroke-dasharray%3D%223%207%22%20d%3D%22M52%20380h192M790%20207h190%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   background-position: center center;
   background-size: 1040px 700px;
   background-repeat: repeat;
 }
 .start {
-  background: #fff;
-  border-color: #dce2ed;
-  box-shadow: 0 12px 40px #2239570d;
+  background: var(--paper);
+  border-color: #324159;
+  box-shadow: 0 12px 40px #00000028;
 }
 .start h1 {
   display: flex;
@@ -1554,12 +1554,76 @@ html {
 }
 @media (max-width: 760px) {
   .home {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22390%22%20height%3D%22560%22%20viewBox%3D%220%200%20390%20560%22%3E%3Cg%20fill%3D%22%23315184%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20opacity%3D%22.2%22%3E%3Ctext%20x%3D%2220%22%20y%3D%2246%22%3E%23include%20%26lt%3Biostream%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%2220%22%20y%3D%2268%22%3Eint%20main()%20%7B%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22491%22%3Ecout%20%26lt%3B%26lt%3B%20n%3B%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22514%22%3Ereturn%200%3B%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22537%22%3E%7D%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22%232543ff%22%20font-family%3D%22monospace%22%20font-size%3D%2242%22%20opacity%3D%22.10%22%3E%3Ctext%20x%3D%22292%22%20y%3D%2289%22%3E%7B%20%7D%3C%2Ftext%3E%3Ctext%20x%3D%2222%22%20y%3D%22534%22%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22390%22%20height%3D%22560%22%20viewBox%3D%220%200%20390%20560%22%3E%3Cg%20fill%3D%22%238da5da%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20opacity%3D%22.2%22%3E%3Ctext%20x%3D%2220%22%20y%3D%2246%22%3E%23include%20%26lt%3Biostream%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%2220%22%20y%3D%2268%22%3Eint%20main()%20%7B%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22491%22%3Ecout%20%26lt%3B%26lt%3B%20n%3B%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22514%22%3Ereturn%200%3B%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22537%22%3E%7D%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22%237996ff%22%20font-family%3D%22monospace%22%20font-size%3D%2242%22%20opacity%3D%22.10%22%3E%3Ctext%20x%3D%22292%22%20y%3D%2289%22%3E%7B%20%7D%3C%2Ftext%3E%3Ctext%20x%3D%2222%22%20y%3D%22534%22%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
     background-position: center;
     background-size: min(100vw, 390px) 560px;
   }
   .start h1::after {
     flex-basis: 38px;
     height: 43px;
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --primary: #3654e8;
+  --primary-hover: #425feb;
+  --field: #101929;
+}
+html {
+  background-color: var(--bg);
+}
+header {
+  background: #101829;
+}
+.start {
+  background: var(--paper);
+  border: 1px solid #324159;
+  box-shadow: 0 16px 48px #00000030;
+}
+.start input,
+.io textarea {
+  background: var(--field);
+  color: var(--ink);
+  caret-color: var(--blue);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #a0afc5;
+  opacity: 1;
+}
+.primary {
+  background: var(--primary);
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  filter: none;
+}
+.secondary {
+  background: #1c293e;
+}
+dialog {
+  background: var(--paper);
+}
+#notice {
+  background: #202e46;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+::selection {
+  color: #fff;
+  background: #3654e8;
+}
+@media (max-width: 760px) {
+  .examsticky {
+    background: var(--bg);
+  }
+  .mobiletabs {
+    background: var(--paper);
+  }
+  .mobiletabs button.active {
+    background: #24365b;
+    color: var(--blue);
   }
 }
