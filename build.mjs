@@ -1,6 +1,10 @@
 import { mkdirSync, copyFileSync, writeFileSync, readFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { spawnSync } from 'node:child_process';
+for (const f of ['app.js', 'api/ticket.js', 'api/compile.js', 'editor-entry.js', 'lib/compiler.js']) {
+  const check = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' });
+  if (check.status !== 0) throw Error(check.stderr || 'Invalid JavaScript: ' + f);
+}
 const { tickets, validate } = await import('./tickets.js');
 validate();
 console.log(
