@@ -759,11 +759,11 @@ function exam() {
   head.textContent = '';
   document.title = 'EXAMIN — билет №' + t.number;
   main.innerHTML =
-    '<section class="workspace"><div class="examhead examsticky"><div><h1>Билет №' +
+    '<section class="workspace exam-workspace"><div class="examhead examsticky"><div><h1>Билет №' +
     t.number +
     '</h1><div class="student">' +
     E(session.name) +
-    '</div></div><div class="timerbox"><div id="timer" class="timer" aria-label="Оставшееся время">10:00</div><div class="progress"><span id="progress"></span></div></div></div><div id="expired" class="expired" role="status" hidden><strong>Время вышло</strong></div><div class="mobiletabs" role="group" aria-label="Раздел экзамена"><button class="active" id="ticketTab" aria-pressed="true">Билет</button><button id="codeTab" aria-pressed="false">Код</button></div><div class="columns" id="columns" data-tab="ticket"><section class="panel ticketpanel"><div class="inner">' +
+    '</div></div><div class="timerbox"><div id="timer" class="timer" aria-label="Оставшееся время">10:00</div><div class="progress"><span id="progress"></span></div></div></div><div id="expired" class="expired" role="status" hidden><strong>Время вышло</strong></div><div class="mobiletabs" role="group" aria-label="Раздел экзамена"><button class="active" id="ticketTab" aria-pressed="true">Билет</button><button id="codeTab" aria-pressed="false">Код</button></div><div class="exam-scroll" id="examScroll"><div class="columns" id="columns" data-tab="ticket"><section class="panel ticketpanel"><div class="inner">' +
     t.questions
       .map(
         (q, i) =>
@@ -784,7 +784,7 @@ function exam() {
     E(session.input ?? t.task[2]) +
     '</textarea></div><div><label for="output">Консоль</label><pre id="output" class="output" role="status">' +
     E(session.lastOutput || 'Нет вывода') +
-    '</pre></div></div><div class="actions"><span id="saveStatus" class="small"></span><button class="secondary" id="retry" hidden>Повторить</button><button class="primary" id="run">Запустить</button></div></div></section></div><div class="footer"><button class="secondary" id="finish">Завершить экзамен</button><button class="primary" id="answers" hidden>Показать ответы</button></div></section><dialog id="timeDialog"><div class="modalbody"><h2>Время вышло</h2><p>Покажи преподавателю билет и код.</p><div class="modalactions"><button class="secondary" id="ack">К билету</button><button class="primary" id="showAnswers">Показать ответы</button></div></div></dialog>' +
+    '</pre></div></div><div class="actions"><span id="saveStatus" class="small"></span><button class="secondary" id="retry" hidden>Повторить</button><button class="primary" id="run">Запустить</button></div></div></section></div><div class="footer"><button class="secondary" id="finish">Завершить экзамен</button><button class="primary" id="answers" hidden>Показать ответы</button></div></div></section><dialog id="timeDialog"><div class="modalbody"><h2>Время вышло</h2><p>Покажи преподавателю билет и код.</p><div class="modalactions"><button class="secondary" id="ack">К билету</button><button class="primary" id="showAnswers">Показать ответы</button></div></div></dialog>' +
     modal('Завершить экзамен?', '<p id="finishRemaining"></p>', 'Завершить', 'Продолжить');
   const examHeader = main.querySelector('.examsticky'),
     workspace = examHeader.closest('.workspace');
@@ -878,14 +878,20 @@ function exam() {
     go('/answers');
   };
   document.getElementById('answers').onclick = () => go('/answers');
+  const examScroll = document.getElementById('examScroll'),
+    columns = document.getElementById('columns'),
+    scrollPositions = { ticket: 0, code: 0 },
+    mobileLayout = matchMedia('(max-width:760px)');
   function tab(t) {
-    document.getElementById('columns').dataset.tab = t;
+    const previous = columns.dataset.tab;
+    if (previous === t) return;
+    if (mobileLayout.matches) scrollPositions[previous] = examScroll.scrollTop;
+    columns.dataset.tab = t;
     document.getElementById('ticketTab').classList.toggle('active', t === 'ticket');
     document.getElementById('codeTab').classList.toggle('active', t === 'code');
     document.getElementById('ticketTab').setAttribute('aria-pressed', String(t === 'ticket'));
     document.getElementById('codeTab').setAttribute('aria-pressed', String(t === 'code'));
-    if (matchMedia('(max-width:760px)').matches)
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    if (mobileLayout.matches) examScroll.scrollTop = scrollPositions[t] || 0;
   }
   document.getElementById('ticketTab').onclick = () => tab('ticket');
   document.getElementById('codeTab').onclick = () => {
