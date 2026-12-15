@@ -1674,3 +1674,50 @@ dialog {
 @media (prefers-reduced-motion: reduce) {
   .loading-ring, .home .start, .workspace { animation: none; }
 }
+
+.exam-scroll {
+  display: contents;
+}
+@media (max-width: 760px) {
+  html:has(.exam-workspace),
+  body:has(.exam-workspace) {
+    overflow: hidden;
+    overscroll-behavior-y: none;
+  }
+  body:has(.exam-workspace) {
+    height: 100dvh;
+  }
+  body:has(.exam-workspace) > header {
+    height: 48px;
+  }
+  .exam-workspace {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 48px);
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    animation: none;
+  }
+  .exam-workspace > .examsticky,
+  .exam-workspace > .mobiletabs,
+  .exam-workspace > .expired {
+    position: relative;
+    top: auto;
+    flex: 0 0 auto;
+  }
+  .exam-scroll {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-anchor: none;
+    overscroll-behavior-y: contain;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    scrollbar-width: none;
+  }
+  .exam-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
